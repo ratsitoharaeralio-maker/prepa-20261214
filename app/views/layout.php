@@ -1,3 +1,4 @@
+<?php if (!isset($content)) { $content = ''; } ?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -23,7 +24,7 @@
         <p>Antananarivo — Gestion des tournées</p>
     </header>
     <main>
-        <?= $content ?>
+        <?= $content ?? '' ?>
     </main>
     <footer>Préparation examen — Décembre 2026</footer>
 </body>

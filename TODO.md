@@ -31,141 +31,157 @@
 
 | Partie                                     | Progression (cases cochées / total) |
 | ------------------------------------------ | ------------------------------------ |
-| 0. Préparation                            | 4 / 6                                |
-| 1. Conception de la base                   | / 8                                  |
-| 2. Jeu de données de test                 | / 6                                  |
-| 3. Saisie des tournées                    | / 5                                  |
-| 4. Requêtes : bénéfices et rentabilité | / 6                                  |
-| 5. Pannes et disponibilité                | / 5                                  |
-| 6. Salaire des livreurs                    | / 7                                  |
-| 7. Application web (Flight MVC)            | / 7                                  |
-| 8. Finalisation                            | / 5                                  |
+| 0. Préparation                            | 6 / 6                                |
+| 1. Conception de la base                   | 0 / 8                                |
+| 2. Jeu de données de test                 | 0 / 6                                |
+| 3. Saisie des tournées                    | 0 / 5                                |
+| 4. Requêtes : bénéfices et rentabilité | 0 / 7                                |
+| 5. Pannes et disponibilité                | 0 / 5                                |
+| 6. Salaire des livreurs                    | 0 / 7                                |
+| 7. Application web (Flight MVC)            | 0 / 7                                |
+| 8. Finalisation                            | 0 / 5                                |
 
 ---
 
 ## 0. Préparation
 
 
-| ✔  | Tâche                                                                       | Qui    | Statut   | Remarque                                                                                                                             |
-| --- | ---------------------------------------------------------------------------- | ------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| [x] | Dépôt Git créé et partagé avec l'enseignant                             | Eralio | Fait     |                                                                                                                                      |
-| [x] | Projet Flight MVC installé (`composer install`) et page d'accueil affichée | Eralio | Fait     | Flight 3.19.5 installé via`/opt/lampp/bin/php composer.phar install`                                                                |
-| [x] | Structure MVC en place (`controllers`, `models`, `views`, `config`)          | Eralio | Fait     | `app/controllers,models,views,config` + `public/index.php`                                                                           |
-| [x] | Connexion à la base configurée et testée                                  | Eralio | Fait     | base`coop_livraison` (utf8mb4) créée ; connexion PDO testée OK (config `app/config/config.php`, via `Flight::register('db',...)`) |
-| [ ] | Répartition des tâches entre les deux membres du binôme                   |        | En cours |                                                                                                                                      |
-| [ ] | Lecture complète du sujet et liste des questions au besoin                  |        | En cours |                                                                                                                                      |
+| ✔  | Tâche                                                                       | Qui      | Statut | Remarque                                                                                                                             |
+| --- | ---------------------------------------------------------------------------- | -------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------ |
+| [x] | Dépôt Git créé et partagé avec l'enseignant                             | Eralio   | Fait   |                                                                                                                                      |
+| [x] | Projet Flight MVC installé (`composer install`) et page d'accueil affichée | Eralio   | Fait   | Flight 3.19.5 installé via`/opt/lampp/bin/php composer.phar install`                                                                |
+| [x] | Structure MVC en place (`controllers`, `models`, `views`, `config`)          | Eralio   | Fait   | `app/controllers,models,views,config` + `public/index.php`                                                                           |
+| [x] | Connexion à la base configurée et testée                                  | Eralio   | Fait   | base`coop_livraison` (utf8mb4) créée ; connexion PDO testée OK (config `app/config/config.php`, via `Flight::register('db',...)`) |
+| [x] | Répartition des tâches entre les deux membres du binôme                   | Joyo     | Fait   | Voir section « Répartition des tâches » ci-dessous                                                                               |
+| [x] | Lecture complète du sujet et liste des questions au besoin                  | Les deux | Fait   |                                                                                                                                      |
+
+## Répartition des tâches
+
+Répartition proposée (responsable principal indiqué ; l'autre relit/teste). Les deux doivent pouvoir expliquer toutes les requêtes (partie 8).
+
+
+| Bloc                                          | Responsable principal | Détail                                                                                                                                 |
+| --------------------------------------------- | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Base de données (conception)                 | Eralio                | MCD/MLD, règles de gestion, script`create_tables.sql`, tables tournées/pannes/paramètres                                             |
+| Base de données (référentiels & distances) | Joyo                  | Tables de référence (motos, livreurs, dépôts, zones), distances dépôt-zone, relecture du schéma                                  |
+| Jeu de données                               | Joyo                  | `insert_data.sql` (référentiels + cas de base) avec Eralio pour les cas particuliers (panne à cheval sur 2 mois, livrer sur 2 motos) |
+| Saisie des tournées                          | Joyo                  | Formulaire + contrôles métier (moto fixe en cours de tournée, fin > début)                                                          |
+| Requêtes SQL bénéfices/rentabilité        | Eralio                | Requêtes 1, 1.a, 1.b, 1.c, 2, 3 dans`requetes.sql` + pages associées                                                                  |
+| Requêtes / page rentabilité                 | Joyo                  | Requête 4 (tournées les plus rentables par jour) + page associée                                                                     |
+| Pannes & disponibilité                       | Eralio                | Saisie panne, requête motos disponibles, calcul taux de pannes (dont cas à cheval sur 2 mois)                                         |
+| Salaire des livreurs                          | Joyo                  | Paramétrage versement min/pourcentages, calcul salaire journalier, historisation des paramètres                                       |
+| Application web (MVC)                         | Les deux              | Eralio : routes, pages liste journalière/bénéfices/pannes. Joyo : pages rentabilité/salaire/paramétrage, navigation (menu)         |
+| Finalisation & tests                          | Les deux              | Tests bout en bout, README, vérification des requêtes, dernier push                                                                   |
 
 ## 1. Conception de la base de données
 
 
-| ✔  | Tâche                                                                                                 | Qui | Statut   | Remarque |
-| --- | ------------------------------------------------------------------------------------------------------ | --- | -------- | -------- |
-| [ ] | Règles de gestion listées (livreur change de moto d'un jour à l'autre, jamais en cours de tournée) |     | À faire |          |
-| [ ] | Modèle conceptuel de données (MCD) dessiné                                                          |     | À faire |          |
-| [ ] | Modèle logique de données (MLD) rédigé                                                             |     | À faire |          |
-| [ ] | Tables de référence : motos, livreurs, dépôts, zones de livraison                                  |     | À faire |          |
-| [ ] | Distance en km définie par couple (dépôt de départ, zone de livraison)                             |     | À faire |          |
-| [ ] | Table des tournées : début, fin, recette, carburant, moto, livreur, dépôt, zone                    |     | À faire |          |
-| [ ] | Table des pannes de moto (date de début, date de fin)                                                 |     | À faire |          |
-| [ ] | Paramètres du salaire : versement minimum par moto, pourcentages 25 % et 8 % (historisés)            |     | À faire |          |
+| ✔  | Tâche                                                                                                 | Qui    | Statut   | Remarque |
+| --- | ------------------------------------------------------------------------------------------------------ | ------ | -------- | -------- |
+| [ ] | Règles de gestion listées (livreur change de moto d'un jour à l'autre, jamais en cours de tournée) | Eralio | À faire |          |
+| [ ] | Modèle conceptuel de données (MCD) dessiné                                                          | Eralio | À faire |          |
+| [ ] | Modèle logique de données (MLD) rédigé                                                             | Eralio | À faire |          |
+| [ ] | Tables de référence : motos, livreurs, dépôts, zones de livraison                                  | Joyo   | À faire |          |
+| [ ] | Distance en km définie par couple (dépôt de départ, zone de livraison)                             | Joyo   | À faire |          |
+| [ ] | Table des tournées : début, fin, recette, carburant, moto, livreur, dépôt, zone                    | Eralio | À faire |          |
+| [ ] | Table des pannes de moto (date de début, date de fin)                                                 | Eralio | À faire |          |
+| [ ] | Paramètres du salaire : versement minimum par moto, pourcentages 25 % et 8 % (historisés)            | Joyo   | À faire |          |
 
 Livrables de cette partie : schéma (image ou PDF) et script `create_tables.sql` dans le dépôt.
 
 ## 2. Jeu de données de test
 
 
-| ✔  | Tâche                                                                           | Qui | Statut   | Remarque |
-| --- | -------------------------------------------------------------------------------- | --- | -------- | -------- |
-| [ ] | Script`insert_data.sql` créé                                                   |     | À faire |          |
-| [ ] | Au moins 4 motos et 4 livreurs                                                   |     | À faire |          |
-| [ ] | Au moins 2 dépôts et 4 zones (ex : Analakely, Ivandry) avec distances          |     | À faire |          |
-| [ ] | Tournées réparties sur au moins 2 mois, avec plusieurs tournées par jour      |     | À faire |          |
-| [ ] | Cas particuliers présents : un livreur sur deux motos à deux jours différents |     | À faire |          |
-| [ ] | Pannes insérées, dont une qui chevauche deux mois                              |     | À faire |          |
+| ✔  | Tâche                                                                           | Qui    | Statut   | Remarque |
+| --- | -------------------------------------------------------------------------------- | ------ | -------- | -------- |
+| [ ] | Script`insert_data.sql` créé                                                   | Joyo   | À faire |          |
+| [ ] | Au moins 4 motos et 4 livreurs                                                   | Joyo   | À faire |          |
+| [ ] | Au moins 2 dépôts et 4 zones (ex : Analakely, Ivandry) avec distances          | Joyo   | À faire |          |
+| [ ] | Tournées réparties sur au moins 2 mois, avec plusieurs tournées par jour      | Eralio | À faire |          |
+| [ ] | Cas particuliers présents : un livreur sur deux motos à deux jours différents | Eralio | À faire |          |
+| [ ] | Pannes insérées, dont une qui chevauche deux mois                              | Eralio | À faire |          |
 
 ## 3. Saisie des tournées
 
 
-| ✔  | Tâche                                                                                                  | Qui | Statut   | Remarque |
-| --- | ------------------------------------------------------------------------------------------------------- | --- | -------- | -------- |
-| [ ] | Formulaire de saisie : date et heure de début                                                          |     | À faire |          |
-| [ ] | Formulaire de saisie : date et heure de fin                                                             |     | À faire |          |
-| [ ] | Formulaire de saisie : montant de la recette (frais de livraison encaissés)                            |     | À faire |          |
-| [ ] | Formulaire de saisie : montant du carburant                                                             |     | À faire |          |
-| [ ] | Contrôle : un livreur ne change pas de moto en cours de tournée, et la fin est postérieure au début |     | À faire |          |
+| ✔  | Tâche                                                                                                  | Qui  | Statut   | Remarque                                |
+| --- | ------------------------------------------------------------------------------------------------------- | ---- | -------- | --------------------------------------- |
+| [ ] | Formulaire de saisie : date et heure de début                                                          | Joyo | À faire |                                         |
+| [ ] | Formulaire de saisie : date et heure de fin                                                             | Joyo | À faire |                                         |
+| [ ] | Formulaire de saisie : montant de la recette (frais de livraison encaissés)                            | Joyo | À faire |                                         |
+| [ ] | Formulaire de saisie : montant du carburant                                                             | Joyo | À faire |                                         |
+| [ ] | Contrôle : un livreur ne change pas de moto en cours de tournée, et la fin est postérieure au début | Joyo | À faire | À valider avec Eralio (règle métier) |
 
 ## 4. Requêtes : bénéfices et rentabilité
 
 
-| ✔  | Tâche                                                                          | Qui | Statut   | Remarque |
-| --- | ------------------------------------------------------------------------------- | --- | -------- | -------- |
-| [ ] | 1. Liste par jour des motos et du livreur correspondant                         |     | À faire |          |
-| [ ] | 1.a Colonne « kilomètres effectués »                                        |     | À faire |          |
-| [ ] | 1.b Colonne « montant recette »                                               |     | À faire |          |
-| [ ] | 1.c Colonne « montant carburant »                                             |     | À faire |          |
-| [ ] | 2. Total du montant bénéfice par moto, avec bénéfice = recette − carburant |     | À faire |          |
-| [ ] | 3. Total du montant bénéfice par jour                                         |     | À faire |          |
-| [ ] | 4. Tournées les plus rentables par jour                                        |     | À faire |          |
+| ✔  | Tâche                                                                          | Qui    | Statut   | Remarque |
+| --- | ------------------------------------------------------------------------------- | ------ | -------- | -------- |
+| [ ] | 1. Liste par jour des motos et du livreur correspondant                         | Eralio | À faire |          |
+| [ ] | 1.a Colonne « kilomètres effectués »                                        | Eralio | À faire |          |
+| [ ] | 1.b Colonne « montant recette »                                               | Eralio | À faire |          |
+| [ ] | 1.c Colonne « montant carburant »                                             | Eralio | À faire |          |
+| [ ] | 2. Total du montant bénéfice par moto, avec bénéfice = recette − carburant | Eralio | À faire |          |
+| [ ] | 3. Total du montant bénéfice par jour                                         | Eralio | À faire |          |
+| [ ] | 4. Tournées les plus rentables par jour                                        | Joyo   | À faire |          |
 
 Livrable : fichier `requetes.sql` contenant les requêtes numérotées comme dans le sujet.
 
 ## 5. Pannes et disponibilité
 
 
-| ✔  | Tâche                                                                                       | Qui | Statut   | Remarque |
-| --- | -------------------------------------------------------------------------------------------- | --- | -------- | -------- |
-| [ ] | Saisie d'une période de panne pour une moto                                                 |     | À faire |          |
-| [ ] | 1. Motos disponibles à une date donnée (non en panne à cette date)                        |     | À faire |          |
-| [ ] | 2. Taux de pannes par mois et par moto, en pourcentage (base : 25 jours de travail par mois) |     | À faire |          |
-| [ ] | Cas testé : panne à cheval sur deux mois                                                   |     | À faire |          |
-| [ ] | Résultats vérifiés à la main sur un exemple                                              |     | À faire |          |
+| ✔  | Tâche                                                                                       | Qui      | Statut   | Remarque |
+| --- | -------------------------------------------------------------------------------------------- | -------- | -------- | -------- |
+| [ ] | Saisie d'une période de panne pour une moto                                                 | Eralio   | À faire |          |
+| [ ] | 1. Motos disponibles à une date donnée (non en panne à cette date)                        | Eralio   | À faire |          |
+| [ ] | 2. Taux de pannes par mois et par moto, en pourcentage (base : 25 jours de travail par mois) | Eralio   | À faire |          |
+| [ ] | Cas testé : panne à cheval sur deux mois                                                   | Eralio   | À faire |          |
+| [ ] | Résultats vérifiés à la main sur un exemple                                              | Les deux | À faire |          |
 
 ## 6. Salaire des livreurs
 
 
-| ✔  | Tâche                                                                                        | Qui | Statut   | Remarque |
-| --- | --------------------------------------------------------------------------------------------- | --- | -------- | -------- |
-| [ ] | Saisie du versement minimum par moto                                                          |     | À faire |          |
-| [ ] | Versement du jour = total des recettes de la moto pour la journée                            |     | À faire |          |
-| [ ] | Règle : 25 % du versement si versement ≥ minimum                                            |     | À faire |          |
-| [ ] | Règle : 8 % du versement si versement < minimum                                              |     | À faire |          |
-| [ ] | Pourcentages (25 % et 8 %) modifiables depuis l'application                                   |     | À faire |          |
-| [ ] | Affichage du salaire journalier de chaque livreur                                             |     | À faire |          |
-| [ ] | Vérification : après modification des pourcentages, les anciens salaires restent inchangés |     | À faire |          |
-
-Indice de conception : conserver l'historique des paramètres avec une date d'application, ou enregistrer le pourcentage utilisé au moment du calcul.
+| ✔  | Tâche                                                                                        | Qui      | Statut   | Remarque               |
+| --- | --------------------------------------------------------------------------------------------- | -------- | -------- | ---------------------- |
+| [ ] | Saisie du versement minimum par moto                                                          | Joyo     | À faire |                        |
+| [ ] | Versement du jour = total des recettes de la moto pour la journée                            | Joyo     | À faire |                        |
+| [ ] | Règle : 25 % du versement si versement ≥ minimum                                            | Joyo     | À faire |                        |
+| [ ] | Règle : 8 % du versement si versement < minimum                                              | Joyo     | À faire |                        |
+| [ ] | Pourcentages (25 % et 8 %) modifiables depuis l'application                                   | Joyo     | À faire |                        |
+| [ ] | Affichage du salaire journalier de chaque livreur                                             | Joyo     | À faire |                        |
+| [ ] | Vérification : après modification des pourcentages, les anciens salaires restent inchangés | Les deux | À faire | Vérification croisée |
 
 ## 7. Application web (Flight MVC)
 
 
-| ✔  | Tâche                                                              | Qui | Statut   | Remarque |
-| --- | ------------------------------------------------------------------- | --- | -------- | -------- |
-| [ ] | Routes définies et documentées                                    |     | À faire |          |
-| [ ] | Page liste journalière motos / livreurs (requête 1)               |     | À faire |          |
-| [ ] | Pages bénéfice par moto et bénéfice par jour (requêtes 2 et 3) |     | À faire |          |
-| [ ] | Page des tournées les plus rentables par jour (requête 4)         |     | À faire |          |
-| [ ] | Pages pannes : saisie, motos disponibles, taux de pannes            |     | À faire |          |
-| [ ] | Page salaire journalier et page de paramétrage des pourcentages    |     | À faire |          |
-| [ ] | Navigation entre les pages (menu)                                   |     | À faire |          |
+| ✔  | Tâche                                                              | Qui    | Statut   | Remarque |
+| --- | ------------------------------------------------------------------- | ------ | -------- | -------- |
+| [ ] | Routes définies et documentées                                    | Eralio | À faire |          |
+| [ ] | Page liste journalière motos / livreurs (requête 1)               | Eralio | À faire |          |
+| [ ] | Pages bénéfice par moto et bénéfice par jour (requêtes 2 et 3) | Eralio | À faire |          |
+| [ ] | Page des tournées les plus rentables par jour (requête 4)         | Joyo   | À faire |          |
+| [ ] | Pages pannes : saisie, motos disponibles, taux de pannes            | Eralio | À faire |          |
+| [ ] | Page salaire journalier et page de paramétrage des pourcentages    | Joyo   | À faire |          |
+| [ ] | Navigation entre les pages (menu)                                   | Joyo   | À faire |          |
 
 ## 8. Finalisation
 
 
-| ✔  | Tâche                                                                                       | Qui | Statut   | Remarque |
-| --- | -------------------------------------------------------------------------------------------- | --- | -------- | -------- |
-| [ ] | Application testée de bout en bout avec le jeu de données                                  |     | À faire |          |
-| [ ] | Dépôt propre :`create_tables.sql`, `insert_data.sql`, `requetes.sql`, schéma, `README.md` |     | À faire |          |
-| [ ] | `README.md` : installation, identifiants de test, répartition du travail                    |     | À faire |          |
-| [ ] | Dernier commit poussé avant l'heure limite                                                  |     | À faire |          |
-| [ ] | Les deux membres du binôme sont capables d'expliquer toutes les requêtes                   |     | À faire |          |
+| ✔  | Tâche                                                                                       | Qui      | Statut   | Remarque |
+| --- | -------------------------------------------------------------------------------------------- | -------- | -------- | -------- |
+| [ ] | Application testée de bout en bout avec le jeu de données                                  | Les deux | À faire |          |
+| [ ] | Dépôt propre :`create_tables.sql`, `insert_data.sql`, `requetes.sql`, schéma, `README.md` | Les deux | À faire |          |
+| [ ] | `README.md` : installation, identifiants de test, répartition du travail                    | Joyo     | À faire |          |
+| [ ] | Dernier commit poussé avant l'heure limite                                                  | Les deux | À faire |          |
+| [ ] | Les deux membres du binôme sont capables d'expliquer toutes les requêtes                   | Les deux | À faire |          |
 
 ---
 
 ## Journal de bord
 
 
-| Date | Travail réalisé | Difficultés rencontrées | Prochaine étape |
-| ---- | ----------------- | ------------------------- | ---------------- |
-|      |                   |                           |                  |
-|      |                   |                           |                  |
-|      |                   |                           |                  |
+| Date       | Travail réalisé                                                         | Difficultés rencontrées | Prochaine étape                         |
+| ---------- | ------------------------------------------------------------------------- | ------------------------- | ---------------------------------------- |
+| 14-12-2026 | Setup projet (Flight MVC, DB, config) + répartition des tâches définie | —                        | Conception de la base (MCD/MLD + script) |
+|            |                                                                           |                           |                                          |
+|            |                                                                           |                           |                                          |
