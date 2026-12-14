@@ -33,7 +33,7 @@
 | ------------------------------------------ | ------------------------------------ |
 | 0. Préparation                            | 6 / 6                                |
 | 1. Conception de la base                   | 8 / 8                                |
-| 2. Jeu de données de test                 | 5 / 6                                |
+| 2. Jeu de données de test                 | 6 / 6                                |
 | 3. Saisie des tournées                    | 0 / 5                                |
 | 4. Requêtes : bénéfices et rentabilité | 0 / 7                                |
 | 5. Pannes et disponibilité                | 0 / 5                                |
@@ -99,7 +99,7 @@ Livrables de cette partie : schéma (image ou PDF) et script `create_tables.sql`
 | [x] | Au moins 2 dépôts et 4 zones (ex : Analakely, Ivandry) avec distances          | Joyo   | Fait     | `insert_data.sql` |
 | [x] | Tournées réparties sur au moins 2 mois, avec plusieurs tournées par jour      | Eralio | Fait     | `insert_data.sql` (8 tournées, juin + juillet 2026, 2/jour) |
 | [x] | Cas particuliers présents : un livreur sur deux motos à deux jours différents | Eralio | Fait     | `insert_data.sql` (Rakoto : moto 1 en juin/11-07, moto 2 le 15-07) |
-| [ ] | Pannes insérées, dont une qui chevauche deux mois                              | Eralio | À faire |          |
+| [x] | Pannes insérées, dont une qui chevauche deux mois                              | Eralio | Fait     | `insert_data.sql` (AB 9012 V : 28/06-05/07 + panne courte + panne en cours) |
 
 ## 3. Saisie des tournées
 

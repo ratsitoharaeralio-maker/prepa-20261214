@@ -63,3 +63,14 @@ VALUES
 INSERT INTO tournee (id_moto, id_livreur, id_depot, id_zone, date_heure_debut, date_heure_fin, recette, carburant)
 VALUES
   (2, 1, 2, 1, '2026-07-15 08:00:00', '2026-07-15 12:00:00', 73000.00, 9800.00);
+
+-- =========================
+-- Pannes de moto (Eralio) : dont une qui chevauche deux mois
+-- =========================
+INSERT INTO panne (id_moto, date_debut, date_fin) VALUES
+  -- AB 9012 V : du 28/06 au 05/07 -> chevauche juin et juillet
+  (3, '2026-06-28', '2026-07-05'),
+  -- AB 3456 V : panne courte sur juillet
+  (4, '2026-07-02', '2026-07-04'),
+  -- AB 1234 V : panne en cours (date_fin NULL)
+  (1, '2026-07-20', NULL);
