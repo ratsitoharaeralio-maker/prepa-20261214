@@ -36,3 +36,11 @@ CREATE TABLE distance (
     id_zone INT NOT NULL,
     km DECIMAL(10,2) NOT NULL
 );
+
+CREATE TABLE parametre_salaire (
+    id_parametre INT AUTO_INCREMENT PRIMARY KEY,
+    date_application DATETIME NOT NULL,
+    versement_minimum DECIMAL(12,2) NOT NULL,
+    pct_si_min_atteint DECIMAL(5,2) DEFAULT 25.00,
+    pct_si_min_non_atteint DECIMAL(5,2) DEFAULT 8.00
+);
