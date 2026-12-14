@@ -29,6 +29,12 @@
                    value="<?= htmlspecialchars($values['recette'] ?? '') ?>" required>
         </div>
 
+        <div style="margin-bottom:12px;">
+            <label for="carburant">Carburant</label><br>
+            <input type="number" id="carburant" name="carburant" min="0" step="0.01"
+                   value="<?= htmlspecialchars($values['carburant'] ?? '') ?>" required>
+        </div>
+
         <button type="submit">Enregistrer</button>
     </form>
 </div>
