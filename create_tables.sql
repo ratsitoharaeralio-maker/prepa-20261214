@@ -6,6 +6,7 @@ CREATE DATABASE IF NOT EXISTS coop_livraison
 USE coop_livraison;
 
 DROP TABLE IF EXISTS tournee;
+DROP TABLE IF EXISTS panne;
 DROP TABLE IF EXISTS distance;
 DROP TABLE IF EXISTS zone_livraison;
 DROP TABLE IF EXISTS depot;
@@ -67,4 +68,14 @@ CREATE TABLE tournee (
   FOREIGN KEY (id_depot) REFERENCES depot(id_depot),
   FOREIGN KEY (id_zone) REFERENCES zone_livraison(id_zone),
   FOREIGN KEY (id_depot, id_zone) REFERENCES distance(id_depot, id_zone)
+);
+
+-- Table des pannes de moto
+-- date_fin NULL = panne en cours ; une panne peut chevaucher deux mois
+CREATE TABLE panne (
+  id_panne INT AUTO_INCREMENT PRIMARY KEY,
+  id_moto INT NOT NULL,
+  date_debut DATE NOT NULL,
+  date_fin DATE NULL,
+  FOREIGN KEY (id_moto) REFERENCES moto(id_moto)
 );
