@@ -8,7 +8,8 @@ SELECT
     DATE(t.date_heure_debut) AS jour,
     m.immatriculation        AS moto,
     CONCAT(l.prenom, ' ', l.nom) AS livreur,
-    SUM(d.km)                AS km_effectues
+    SUM(d.km)                AS km_effectues,
+    SUM(t.recette)           AS montant_recette
 FROM tournee t
 JOIN moto m      ON m.id_moto = t.id_moto
 JOIN livreur l   ON l.id_livreur = t.id_livreur
