@@ -33,7 +33,7 @@
 | ------------------------------------------ | ------------------------------------ |
 | 0. Préparation                            | 6 / 6                                |
 | 1. Conception de la base                   | 8 / 8                                |
-| 2. Jeu de données de test                 | 0 / 6                                |
+| 2. Jeu de données de test                 | 1 / 6                                |
 | 3. Saisie des tournées                    | 0 / 5                                |
 | 4. Requêtes : bénéfices et rentabilité | 0 / 7                                |
 | 5. Pannes et disponibilité                | 0 / 5                                |
@@ -94,7 +94,7 @@ Livrables de cette partie : schéma (image ou PDF) et script `create_tables.sql`
 
 | ✔  | Tâche                                                                           | Qui    | Statut   | Remarque |
 | --- | -------------------------------------------------------------------------------- | ------ | -------- | -------- |
-| [ ] | Script`insert_data.sql` créé                                                   | Joyo   | À faire |          |
+| [x] | Script`insert_data.sql` créé                                                   | Joyo   | Fait     | `insert_data.sql` |
 | [ ] | Au moins 4 motos et 4 livreurs                                                   | Joyo   | À faire |          |
 | [ ] | Au moins 2 dépôts et 4 zones (ex : Analakely, Ivandry) avec distances          | Joyo   | À faire |          |
 | [ ] | Tournées réparties sur au moins 2 mois, avec plusieurs tournées par jour      | Eralio | À faire |          |
