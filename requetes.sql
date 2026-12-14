@@ -7,9 +7,11 @@ USE coop_livraison;
 SELECT
     DATE(t.date_heure_debut) AS jour,
     m.immatriculation        AS moto,
-    CONCAT(l.prenom, ' ', l.nom) AS livreur
+    CONCAT(l.prenom, ' ', l.nom) AS livreur,
+    SUM(d.km)                AS km_effectues
 FROM tournee t
-JOIN moto m    ON m.id_moto = t.id_moto
-JOIN livreur l ON l.id_livreur = t.id_livreur
+JOIN moto m      ON m.id_moto = t.id_moto
+JOIN livreur l   ON l.id_livreur = t.id_livreur
+JOIN distance d  ON d.id_depot = t.id_depot AND d.id_zone = t.id_zone
 GROUP BY jour, m.immatriculation, livreur
 ORDER BY jour, moto;
