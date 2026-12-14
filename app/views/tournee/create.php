@@ -12,6 +12,32 @@
 
     <form method="post" action="/tournees">
         <div style="margin-bottom:12px;">
+            <label for="id_moto">Moto</label><br>
+            <select id="id_moto" name="id_moto" required>
+                <option value="">-- Choisir --</option>
+                <?php foreach ($motos as $moto): ?>
+                    <option value="<?= (int) $moto['id_moto'] ?>"
+                        <?= (isset($values['id_moto']) && (int) $values['id_moto'] === (int) $moto['id_moto']) ? 'selected' : '' ?>>
+                        <?= htmlspecialchars($moto['immatriculation']) ?>
+                    </option>
+                <?php endforeach; ?>
+            </select>
+        </div>
+
+        <div style="margin-bottom:12px;">
+            <label for="id_livreur">Livreur</label><br>
+            <select id="id_livreur" name="id_livreur" required>
+                <option value="">-- Choisir --</option>
+                <?php foreach ($livreurs as $livreur): ?>
+                    <option value="<?= (int) $livreur['id_livreur'] ?>"
+                        <?= (isset($values['id_livreur']) && (int) $values['id_livreur'] === (int) $livreur['id_livreur']) ? 'selected' : '' ?>>
+                        <?= htmlspecialchars($livreur['prenom'] . ' ' . $livreur['nom']) ?>
+                    </option>
+                <?php endforeach; ?>
+            </select>
+        </div>
+
+        <div style="margin-bottom:12px;">
             <label for="date_heure_debut">Date et heure de début</label><br>
             <input type="datetime-local" id="date_heure_debut" name="date_heure_debut"
                    value="<?= htmlspecialchars($values['date_heure_debut'] ?? '') ?>" required>
