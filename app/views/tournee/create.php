@@ -23,6 +23,12 @@
                    value="<?= htmlspecialchars($values['date_heure_fin'] ?? '') ?>" required>
         </div>
 
+        <div style="margin-bottom:12px;">
+            <label for="recette">Recette (frais de livraison encaissés)</label><br>
+            <input type="number" id="recette" name="recette" min="0" step="0.01"
+                   value="<?= htmlspecialchars($values['recette'] ?? '') ?>" required>
+        </div>
+
         <button type="submit">Enregistrer</button>
     </form>
 </div>
