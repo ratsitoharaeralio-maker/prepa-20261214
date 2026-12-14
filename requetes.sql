@@ -1,0 +1,15 @@
+-- Requêtes numérotées — Coopérative de livraison à moto (Antananarivo)
+-- À exécuter sur la base coop_livraison (après create_tables.sql et insert_data.sql)
+
+USE coop_livraison;
+
+-- 1. Liste par jour des motos et du livreur correspondant
+SELECT
+    DATE(t.date_heure_debut) AS jour,
+    m.immatriculation        AS moto,
+    CONCAT(l.prenom, ' ', l.nom) AS livreur
+FROM tournee t
+JOIN moto m    ON m.id_moto = t.id_moto
+JOIN livreur l ON l.id_livreur = t.id_livreur
+GROUP BY jour, m.immatriculation, livreur
+ORDER BY jour, moto;
