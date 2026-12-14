@@ -32,7 +32,7 @@
 | Partie                                     | Progression (cases cochées / total) |
 | ------------------------------------------ | ------------------------------------ |
 | 0. Préparation                            | 6 / 6                                |
-| 1. Conception de la base                   | 2 / 8                                |
+| 1. Conception de la base                   | 3 / 8                                |
 | 2. Jeu de données de test                 | 0 / 6                                |
 | 3. Saisie des tournées                    | 0 / 5                                |
 | 4. Requêtes : bénéfices et rentabilité | 0 / 7                                |
@@ -80,7 +80,7 @@ Répartition proposée (responsable principal indiqué ; l'autre relit/teste). L
 | --- | ------------------------------------------------------------------------------------------------------ | ------ | -------- | -------- |
 | [x] | Règles de gestion listées (livreur change de moto d'un jour à l'autre, jamais en cours de tournée) | Eralio | Fait | `docs/regles_gestion.md` |
 | [x] | Modèle conceptuel de données (MCD) dessiné                                                          | Eralio | Fait | `docs/mcd.svg` |
-| [ ] | Modèle logique de données (MLD) rédigé                                                             | Eralio | À faire |          |
+| [x] | Modèle logique de données (MLD) rédigé                                                             | Eralio | Fait | `docs/mld.md` |
 | [ ] | Tables de référence : motos, livreurs, dépôts, zones de livraison                                  | Joyo   | À faire |          |
 | [ ] | Distance en km définie par couple (dépôt de départ, zone de livraison)                             | Joyo   | À faire |          |
 | [ ] | Table des tournées : début, fin, recette, carburant, moto, livreur, dépôt, zone                    | Eralio | À faire |          |
