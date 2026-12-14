@@ -32,7 +32,7 @@
 | Partie                                     | Progression (cases cochées / total) |
 | ------------------------------------------ | ------------------------------------ |
 | 0. Préparation                            | 6 / 6                                |
-| 1. Conception de la base                   | 4 / 8                                |
+| 1. Conception de la base                   | 5 / 8                                |
 | 2. Jeu de données de test                 | 0 / 6                                |
 | 3. Saisie des tournées                    | 0 / 5                                |
 | 4. Requêtes : bénéfices et rentabilité | 0 / 7                                |
@@ -82,7 +82,7 @@ Répartition proposée (responsable principal indiqué ; l'autre relit/teste). L
 | [x] | Modèle conceptuel de données (MCD) dessiné                                                          | Eralio | Fait | `docs/mcd.svg` |
 | [x] | Modèle logique de données (MLD) rédigé                                                             | Eralio | Fait | `docs/mld.md` |
 | [x] | Tables de référence : motos, livreurs, dépôts, zones de livraison                                  | Joyo   | Fait     | `create_tables.sql` |
-| [ ] | Distance en km définie par couple (dépôt de départ, zone de livraison)                             | Joyo   | À faire |          |
+| [x] | Distance en km définie par couple (dépôt de départ, zone de livraison)                             | Joyo   | Fait     | `create_tables.sql` |
 | [ ] | Table des tournées : début, fin, recette, carburant, moto, livreur, dépôt, zone                    | Eralio | À faire |          |
 | [ ] | Table des pannes de moto (date de début, date de fin)                                                 | Eralio | À faire |          |
 | [ ] | Paramètres du salaire : versement minimum par moto, pourcentages 25 % et 8 % (historisés)            | Joyo   | À faire |          |
@@ -184,4 +184,4 @@ Livrable : fichier `requetes.sql` contenant les requêtes numérotées comme dan
 | ---------- | ------------------------------------------------------------------------- | ------------------------- | ---------------------------------------- |
 | 14-12-2026 | Setup projet (Flight MVC, DB, config) + répartition des tâches définie | —                        | Conception de la base (MCD/MLD + script) |
 | 14-12-2026 | Tables de référence créées dans `create_tables.sql`                       | —                         | Distance dépôt/zone, paramètres salaire   |
-|            |                                                                           |                           |                                          |
+| 14-12-2026 | Table `distance` (dépôt/zone) créée dans `create_tables.sql`              | —                         | Paramètres du salaire historisés          |

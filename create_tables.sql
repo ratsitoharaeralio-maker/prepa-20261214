@@ -29,3 +29,10 @@ CREATE TABLE zone_livraison (
     nom VARCHAR(100) NOT NULL,
     description VARCHAR(255)
 );
+
+CREATE TABLE distance (
+    id_distance INT AUTO_INCREMENT PRIMARY KEY,
+    id_depot INT NOT NULL,
+    id_zone INT NOT NULL,
+    km DECIMAL(10,2) NOT NULL
+);
