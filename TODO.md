@@ -35,7 +35,7 @@
 | 1. Conception de la base                   | 8 / 8                                |
 | 2. Jeu de données de test                 | 6 / 6                                |
 | 3. Saisie des tournées                    | 5 / 5                                |
-| 4. Requêtes : bénéfices et rentabilité | 3 / 7                                |
+| 4. Requêtes : bénéfices et rentabilité | 4 / 7                                |
 | 5. Pannes et disponibilité                | 0 / 5                                |
 | 6. Salaire des livreurs                    | 0 / 7                                |
 | 7. Application web (Flight MVC)            | 0 / 7                                |
@@ -120,7 +120,7 @@ Livrables de cette partie : schéma (image ou PDF) et script `create_tables.sql`
 | [x] | 1. Liste par jour des motos et du livreur correspondant                         | Eralio | Fait     | `requetes.sql` (requête 1) |
 | [x] | 1.a Colonne « kilomètres effectués »                                        | Eralio | Fait     | `requetes.sql` (SUM(d.km) via distance) |
 | [x] | 1.b Colonne « montant recette »                                               | Eralio | Fait     | `requetes.sql` (SUM(recette)) |
-| [ ] | 1.c Colonne « montant carburant »                                             | Eralio | À faire |          |
+| [x] | 1.c Colonne « montant carburant »                                             | Eralio | Fait     | `requetes.sql` (SUM(carburant)) |
 | [ ] | 2. Total du montant bénéfice par moto, avec bénéfice = recette − carburant | Eralio | À faire |          |
 | [ ] | 3. Total du montant bénéfice par jour                                         | Eralio | À faire |          |
 | [ ] | 4. Tournées les plus rentables par jour                                        | Joyo   | À faire |          |
