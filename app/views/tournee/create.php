@@ -17,6 +17,12 @@
                    value="<?= htmlspecialchars($values['date_heure_debut'] ?? '') ?>" required>
         </div>
 
+        <div style="margin-bottom:12px;">
+            <label for="date_heure_fin">Date et heure de fin</label><br>
+            <input type="datetime-local" id="date_heure_fin" name="date_heure_fin"
+                   value="<?= htmlspecialchars($values['date_heure_fin'] ?? '') ?>" required>
+        </div>
+
         <button type="submit">Enregistrer</button>
     </form>
 </div>

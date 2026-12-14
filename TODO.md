@@ -34,7 +34,7 @@
 | 0. Préparation                            | 6 / 6                                |
 | 1. Conception de la base                   | 8 / 8                                |
 | 2. Jeu de données de test                 | 6 / 6                                |
-| 3. Saisie des tournées                    | 1 / 5                                |
+| 3. Saisie des tournées                    | 2 / 5                                |
 | 4. Requêtes : bénéfices et rentabilité | 0 / 7                                |
 | 5. Pannes et disponibilité                | 0 / 5                                |
 | 6. Salaire des livreurs                    | 0 / 7                                |
@@ -107,7 +107,7 @@ Livrables de cette partie : schéma (image ou PDF) et script `create_tables.sql`
 | ✔  | Tâche                                                                                                  | Qui  | Statut   | Remarque                                |
 | --- | ------------------------------------------------------------------------------------------------------- | ---- | -------- | --------------------------------------- |
 | [x] | Formulaire de saisie : date et heure de début                                                          | Joyo | Fait     | `app/views/tournee/create.php`           |
-| [ ] | Formulaire de saisie : date et heure de fin                                                             | Joyo | À faire |                                         |
+| [x] | Formulaire de saisie : date et heure de fin                                                             | Joyo | Fait     | `app/views/tournee/create.php`           |
 | [ ] | Formulaire de saisie : montant de la recette (frais de livraison encaissés)                            | Joyo | À faire |                                         |
 | [ ] | Formulaire de saisie : montant du carburant                                                             | Joyo | À faire |                                         |
 | [ ] | Contrôle : un livreur ne change pas de moto en cours de tournée, et la fin est postérieure au début | Joyo | À faire | À valider avec Eralio (règle métier) |
