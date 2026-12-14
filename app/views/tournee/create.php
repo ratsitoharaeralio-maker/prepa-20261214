@@ -1,0 +1,25 @@
+<?php ob_start(); ?>
+<div class="card">
+    <h2 style="margin-top:0;">Saisie d'une tournée</h2>
+
+    <?php if (!empty($errors)): ?>
+        <ul style="color:#b91c1c;">
+            <?php foreach ($errors as $error): ?>
+                <li><?= htmlspecialchars($error) ?></li>
+            <?php endforeach; ?>
+        </ul>
+    <?php endif; ?>
+
+    <form method="post" action="/tournees">
+        <div style="margin-bottom:12px;">
+            <label for="date_heure_debut">Date et heure de début</label><br>
+            <input type="datetime-local" id="date_heure_debut" name="date_heure_debut"
+                   value="<?= htmlspecialchars($values['date_heure_debut'] ?? '') ?>" required>
+        </div>
+
+        <button type="submit">Enregistrer</button>
+    </form>
+</div>
+<?php $content = ob_get_clean();
+$title = $title ?? 'Saisie d\'une tournée';
+include __DIR__ . '/../layout.php'; ?>
