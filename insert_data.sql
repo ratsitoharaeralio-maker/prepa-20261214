@@ -54,3 +54,12 @@ VALUES
   (3, 3, 2, 2, '2026-07-10 13:00:00', '2026-07-10 16:00:00', 48000.00, 7000.00),
   (4, 4, 2, 3, '2026-07-11 08:30:00', '2026-07-11 12:00:00', 66000.00, 9500.00),
   (1, 1, 2, 4, '2026-07-11 14:00:00', '2026-07-11 17:30:00', 59000.00, 8500.00);
+
+-- =========================
+-- Cas particulier (Eralio) : un livreur sur deux motos à deux jours différents
+-- Rakoto (livreur 1) conduit la moto 1 les 05/06 et 11/07, puis la moto 2 le 15/07.
+-- Le changement se fait entre deux tournées (jamais en cours de tournée).
+-- =========================
+INSERT INTO tournee (id_moto, id_livreur, id_depot, id_zone, date_heure_debut, date_heure_fin, recette, carburant)
+VALUES
+  (2, 1, 2, 1, '2026-07-15 08:00:00', '2026-07-15 12:00:00', 73000.00, 9800.00);
