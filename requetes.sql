@@ -26,3 +26,11 @@ FROM tournee t
 JOIN moto m ON m.id_moto = t.id_moto
 GROUP BY m.immatriculation
 ORDER BY benefice_total DESC;
+
+-- 3. Total du montant bénéfice par jour (bénéfice = recette - carburant)
+SELECT
+    DATE(t.date_heure_debut) AS jour,
+    SUM(t.recette - t.carburant) AS benefice_total
+FROM tournee t
+GROUP BY DATE(t.date_heure_debut)
+ORDER BY jour;
